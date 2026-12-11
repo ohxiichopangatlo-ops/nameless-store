@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+    <title>NameLess STore.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">NameLess <span>STore.</span></a>
+    <nav>
+        <a href="#products">Products</a>
+        <a href="#categories">Categories</a>
+    </nav>
+    <button class="cart-button" id="openCart">
+        Bag <span id="cartCount">0</span>
+    </button>
+</header>
+
+<main>
+    <section class="store-heading">
+        <div>
+            <p class="eyebrow">WHOLESALE COLLECTION</p>
+            <h1>Find your next<br><span>best seller.</span></h1>
+            <p class="subheading">Browse our available wholesale products.</p>
+        </div>
+        <div class="heading-note">QUALITY GOODS.<br>WHOLESALE PRICES.</div>
+    </section>
+
+    <section class="catalog" id="products">
+        <div class="catalog-top">
+            <div>
+                <p class="eyebrow">OUR CATALOG</p>
+                <h2>Available products</h2>
+            </div>
+            <span id="productCount" class="muted"></span>
+        </div>
+        <div class="categories" id="categories"></div>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+</main>
+
+<footer>
+    <a href="#" class="logo">NameLess <span>STore.</span></a>
+    <p>Wholesale made simple.</p>
+    <p class="muted">© <span id="year"></span> NameLess STore.</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-panel" id="cartPanel">
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">YOUR SELECTION</p>
+            <h2>Your order</h2>
+        </div>
+        <button class="close-button" id="closeCart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom">
+        <div class="total-line">
+            <span>Subtotal</span>
+            <strong id="cartTotal">₱0.00</strong>
+        </div>
+        <button class="primary-button" id="continueButton">Continue to checkout</button>
+    </div>
+</aside>
+
+<section class="checkout-modal" id="checkoutModal">
+    <div class="checkout-heading">
+        <div>
+            <p class="eyebrow">ALMOST THERE</p>
+            <h2>Checkout</h2>
+        </div>
+        <button class="close-button" id="closeCheckout">✕</button>
+    </div>
+
+    <form id="checkoutForm">
+        <div class="form-grid">
+            <label>Full name *
+                <input name="name" required placeholder="Your full name">
+            </label>
+            <label>Contact number *
+                <input name="phone" type="tel" required placeholder="09XXXXXXXXX">
+            </label>
+        </div>
+        <label>Complete delivery address *
+            <input name="address" required placeholder="House number, street, barangay">
+        </label>
+        <div class="form-grid">
+            <label>City / Municipality *
+                <input name="city" required>
+            </label>
+            <label>Province *
+                <input name="province" required>
+            </label>
+        </div>
+        <label>Postal code *
+            <input name="postal" required>
+        </label>
+        <label>Additional delivery instructions
+            <textarea name="instructions" rows="3" placeholder="Optional"></textarea>
+        </label>
+        <div class="checkout-summary">
+            <h3>Order summary</h3>
+            <div id="checkoutItems"></div>
+            <div class="total-line">
+                <strong>Total</strong>
+                <strong id="checkoutTotal">₱0.00</strong>
+            </div>
+        </div>
+        <button class="primary-button" type="submit">Generate my order</button>
+    </form>
+</section>
+
+<section class="confirmation-modal" id="confirmationModal">
+    <div class="confirmation-content">
+        <p class="eyebrow">ORDER GENERATED</p>
+        <h2>Your order is ready.</h2>
+        <p class="muted">Copy these details or screenshot this order and send it to our Facebook Messenger.</p>
+        <div id="confirmationDetails" class="confirmation-details"></div>
+        <button class="primary-button" id="copyOrder">Copy order details</button>
+        <button class="secondary-button" id="finishOrder">Done</button>
+    </div>
+</section>
+
+<!-- OWNER LOGIN -->
+<section id="adminLoginModal">
+    <div class="admin-box">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">PRIVATE ACCESS</p>
+                <h2>Owner login</h2>
+            </div>
+            <button class="close-button" id="closeAdminLogin" type="button">✕</button>
+        </div>
+        <form id="adminLoginForm">
+            <label>Email address
+                <input id="adminEmail" type="email" required autocomplete="username">
+            </label>
+            <label>Password
+                <input id="adminPassword" type="password" required autocomplete="current-password">
+            </label>
+            <p id="adminLoginMessage" class="admin-message"></p>
+            <button class="primary-button" type="submit">Sign in</button>
+        </form>
+    </div>
+</section>
+
+<!-- OWNER DASHBOARD -->
+<section id="adminDashboard">
+    <div class="admin-dashboard-box">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">NAMELESS STORE.</p>
+                <h2>Admin dashboard</h2>
+            </div>
+            <button class="close-button" id="closeAdminDashboard" type="button">✕</button>
+        </div>
+
+        <div class="admin-toolbar">
+            <button class="primary-button" id="newProductButton" type="button">+ Add product</button>
+            <button class="secondary-button" id="adminLogout" type="button">Log out</button>
+        </div>
+
+        <div id="adminMessage" class="admin-message"></div>
+
+        <section class="admin-section">
+            <h3>Products</h3>
+            <div id="adminProductList" class="admin-product-list"></div>
+        </section>
+
+        <section class="admin-section">
+            <h3 id="productEditorTitle">Add product</h3>
+            <form id="productForm">
+                <input type="hidden" id="editProductId">
+                <label>Product name
+                    <input id="productName" required>
+                </label>
+                <label>Description
+                    <textarea id="productDescription" rows="3"></textarea>
+                </label>
+                <div class="form-grid">
+                    <label>Price (₱)
+                        <input id="productPrice" type="number" min="0" step="0.01" required>
+                    </label>
+                    <label>Available stock
+                        <input id="productStock" type="number" min="0" step="1" required>
+                    </label>
+                </div>
+                <label>Category
+                    <select id="productCategory" required></select>
+                </label>
+                <label>Product image
+                    <input id="productImage" type="file" accept="image/*">
+                </label>
+                <div id="currentProductImage" class="muted"></div>
+                <div class="admin-toolbar">
+                    <button class="primary-button" type="submit">Save product</button>
+                    <button class="secondary-button" type="button" id="cancelProductEdit">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-section">
+            <h3>Manage categories</h3>
+            <form id="categoryForm" class="category-form">
+                <input id="newCategoryName" required placeholder="New category name">
+                <button class="primary-button" type="submit">Add category</button>
+            </form>
+            <div id="adminCategoryList" class="admin-category-list"></div>
+        </section>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
